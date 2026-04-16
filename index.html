@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Open HTML File</title>
+</head>
+<body>
+
+<h2>Select an HTML file to open</h2>
+<button id="openBtn">Choose HTML File</button>
+
+<input type="file" id="fileInput" accept=".html" style="display:none">
+
+<script>
+document.getElementById("openBtn").onclick = () => {
+  document.getElementById("fileInput").click();
+};
+
+document.getElementById("fileInput").onchange = function() {
+  const file = this.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    const newWin = window.open("about:blank", "_blank");
+    newWin.document.open();
+    newWin.document.write(e.target.result);
+    newWin.document.close();
+  };
+
+  reader.readAsText(file);
+};
+</script>
+
+</body>
+</html>
